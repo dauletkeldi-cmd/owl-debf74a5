@@ -222,8 +222,8 @@ h1 { margin: 0; text-align: center; font-family: var(--font-display); font-weigh
 
           <dl class="details ink" style="--d:2.6s">
             <div><dt>Дата</dt><dd>18 декабря<small>пятница</small></dd></div>
-            <div><dt>Время</dt><dd>18:30<small>начало</small></dd></div>
-            <div><dt>Место</dt><dd>Театр<small>«Конкордия»</small></dd></div>
+            <div><dt>Время</dt><dd>18:30<small>не опаздывать</small></dd></div>
+            <div><dt>Место</dt><dd>«Конкордия»<small>театр</small></dd></div>
           </dl>
 
           <p class="programme ink" style="--d:3.1s">В программе прозвучит музыка всех восьми фильмов, от «Темы Хедвиг» до «Прощания с Хогвартсом».</p>
@@ -240,7 +240,7 @@ h1 { margin: 0; text-align: center; font-family: var(--font-display); font-weigh
             </div>
           </div>
 
-          <p class="owl-note ink" style="--d:4.3s">Сова ожидает Вашего ответа не позднее ближайшего вечера.</p>
+          <p class="owl-note ink" style="--d:4.3s">Ждём Вашу сову не позднее сегодняшнего вечера.</p>
 
           <div class="rsvp ink" style="--d:4.6s" id="rsvp">
             <button class="btn btn-yes" id="yes" type="button">Принимаю приглашение</button>
@@ -322,6 +322,8 @@ h1 { margin: 0; text-align: center; font-family: var(--font-display); font-weigh
   try { if (!name && inTg && tg.initDataUnsafe && tg.initDataUnsafe.user) name = String(tg.initDataUnsafe.user.first_name || "").trim().slice(0, 40); } catch (e) {}
   if (name) $("greeting").textContent = "Уважаемая " + name + "!";
   if (from) $("from").textContent = from; else $("role").hidden = true;
+  const replyWho = from || "приглашающей стороне";
+  $("answer-lead").textContent = "Осталось отправить ответ " + replyWho + ". Скопируйте и отправьте:";
 
   // ====== Загрузка картинок ======
   const bgImg = $("bg-img");
@@ -526,7 +528,7 @@ h1 { margin: 0; text-align: center; font-family: var(--font-display); font-weigh
   const replyTo = REPLY_TO.replace(/^@/, "").trim();
   if (inTg && /^[A-Za-z0-9_]{4,32}$/.test(replyTo)) {
     $("send-tg").hidden = false;
-    $("answer-lead").textContent = "Осталось отправить ответ приглашающей стороне:";
+    $("answer-lead").textContent = "Осталось отправить ответ " + replyWho + ":";
     $("send-tg").addEventListener("click", () => {
       haptic.impact("light");
       tgCall(() => tg.openTelegramLink("https://t.me/" + replyTo + "?text=" + encodeURIComponent($("reply-text").textContent)));
