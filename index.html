@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Cormorant+SC:wght@500;600;700&family=Great+Vibes&display=swap">
 <link rel="preload" as="image" href="assets/envelope.webp">
-<link rel="preload" as="image" href="assets/seal.webp">
+<link rel="preload" as="image" href="assets/seal-v2.webp">
 <style>
 /* Layout: ночной замок под снегом на весь экран; настоящий конверт с сургучом; тап по печати достаёт пергаментное письмо */
 :root {
@@ -72,16 +72,16 @@ body.ready .envelope { animation: drop 2.6s cubic-bezier(.2,.7,.2,1) .4s both, f
 @keyframes sink { to { transform: translateY(18%); opacity: .0; } }
 
 .seal { position: absolute; z-index: 2; left: 50%; top: var(--seal-y, 50%); width: 30%; aspect-ratio: 1; transform: translate(-50%, -50%);
-  border: 0; padding: 0; background: none; cursor: pointer; border-radius: 50%; -webkit-tap-highlight-color: transparent; }
-.seal .half { position: absolute; inset: 0; background: url("assets/seal.webp") center / contain no-repeat; filter: drop-shadow(0 6px 8px rgba(0,0,0,.55)); transition: transform 1s cubic-bezier(.3,.6,.4,1), opacity .9s ease; }
+  border: 0; padding: 0; background: transparent; cursor: pointer; border-radius: 50%; -webkit-tap-highlight-color: transparent; outline: none;
+  filter: drop-shadow(0 6px 8px rgba(0,0,0,.55)); }
+body.ready .seal { animation: glow 2.6s 3.2s ease-in-out infinite; }
+@keyframes glow { 0%,100% { filter: drop-shadow(0 6px 8px rgba(0,0,0,.55)) } 50% { filter: drop-shadow(0 6px 8px rgba(0,0,0,.55)) drop-shadow(0 0 16px rgba(255,214,140,.75)) } }
+.seal .half { position: absolute; inset: 0; background: url("assets/seal-v2.webp") center / contain no-repeat; transition: transform 1s cubic-bezier(.3,.6,.4,1), opacity .9s ease; }
 .seal .l { clip-path: polygon(0 0, 52% 0, 46% 28%, 55% 50%, 45% 72%, 50% 100%, 0 100%); }
 .seal .r { clip-path: polygon(52% 0, 100% 0, 100% 100%, 50% 100%, 45% 72%, 55% 50%, 46% 28%); }
-.seal::after { content: ""; position: absolute; inset: -18%; border-radius: 50%; border: 1px solid rgba(251,233,176,.0); animation: halo 2.4s 3.2s ease-out infinite; pointer-events: none; }
-@keyframes halo { 0% { transform: scale(.75); border-color: rgba(251,233,176,.55) } 100% { transform: scale(1.25); border-color: rgba(251,233,176,0) } }
 .seal:hover .half { transform: scale(1.04); }
 .seal:focus-visible { outline: 2px solid var(--gold-1); outline-offset: 6px; }
-.seal.broken { pointer-events: none; }
-.seal.broken::after { display: none; }
+.seal.broken { pointer-events: none; animation: none; }
 .seal.broken .l { transform: translate(-60%, 40%) rotate(-38deg); opacity: 0; }
 .seal.broken .r { transform: translate(60%, 50%) rotate(32deg); opacity: 0; }
 .hint { font-size: 18px; font-style: italic; color: var(--gold-1); opacity: .8; text-shadow: 0 1px 8px rgba(0,0,0,.9); }
@@ -149,7 +149,7 @@ h1 { margin: 0; text-align: center; font-family: var(--font-display); font-weigh
 .sign .who { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .sign .who span { font-size: 17px; font-style: italic; font-weight: 600; color: var(--ink-soft); }
 .sign .who b { font-family: var(--font-hand); font-weight: 400; font-size: clamp(36px, 9.5vw, 48px); color: var(--emerald); display: inline-block; transform: rotate(-3deg); transform-origin: left; }
-.stamp { width: clamp(76px, 20vw, 100px); aspect-ratio: 1; flex: none; background: url("assets/seal.webp") center / contain no-repeat; transform: rotate(-14deg); filter: drop-shadow(0 4px 5px rgba(40,10,0,.45)); }
+.stamp { width: clamp(76px, 20vw, 100px); aspect-ratio: 1; flex: none; background: url("assets/seal-v2.webp") center / contain no-repeat; transform: rotate(-14deg); filter: drop-shadow(0 4px 5px rgba(40,10,0,.45)); }
 
 /* ---------- Сова ---------- */
 .owl { position: fixed; z-index: 20; width: clamp(160px, 38vw, 300px); left: 0; top: 0; pointer-events: none; opacity: 0; filter: drop-shadow(0 10px 20px rgba(0,0,0,.5)); }
