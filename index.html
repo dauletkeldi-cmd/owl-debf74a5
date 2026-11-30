@@ -148,6 +148,7 @@ h1 { margin: 0; text-align: center; font-family: var(--font-display); font-weigh
 .sign { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 10px; }
 .sign .who { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .sign .who span { font-size: 17px; font-style: italic; font-weight: 600; color: var(--ink-soft); }
+.sign .who .role { font-size: 20px; color: var(--ink); margin-top: 6px; }
 .sign .who b { font-family: var(--font-hand); font-weight: 400; font-size: clamp(36px, 9.5vw, 48px); color: var(--emerald); display: inline-block; transform: rotate(-3deg); transform-origin: left; }
 .stamp { width: clamp(76px, 20vw, 100px); aspect-ratio: 1; flex: none; background: url("assets/seal-v2.webp") center / contain no-repeat; transform: rotate(-14deg); filter: drop-shadow(0 4px 5px rgba(40,10,0,.45)); }
 
@@ -255,7 +256,7 @@ h1 { margin: 0; text-align: center; font-family: var(--font-display); font-weigh
           </div>
 
           <div class="sign ink" style="--d:5s">
-            <div class="who"><span>С нетерпением ждёт Вас</span><b id="from">Приглашающая сторона</b></div>
+            <div class="who"><span>С нетерпением ждёт Вас</span><span class="role" id="role">Ваш парень,</span><b id="from">Приглашающая сторона</b></div>
             <div class="stamp" aria-hidden="true"></div>
           </div>
         </div>
@@ -320,7 +321,7 @@ h1 { margin: 0; text-align: center; font-family: var(--font-display); font-weigh
   if (!name && DEFAULT_CODE) readParam(DEFAULT_CODE);
   try { if (!name && inTg && tg.initDataUnsafe && tg.initDataUnsafe.user) name = String(tg.initDataUnsafe.user.first_name || "").trim().slice(0, 40); } catch (e) {}
   if (name) $("greeting").textContent = "Уважаемая " + name + "!";
-  if (from) $("from").textContent = from;
+  if (from) $("from").textContent = from; else $("role").hidden = true;
 
   // ====== Загрузка картинок ======
   const bgImg = $("bg-img");
