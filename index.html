@@ -311,8 +311,13 @@ h1 { margin: 0; text-align: center; font-family: var(--font-display); font-weigh
     } catch (e) {}
     try { name = name || decodeURIComponent(raw).replace(/[-_+]/g, " ").trim().slice(0, 40); } catch (e) {}
   }
+  // Код по умолчанию: работает, даже если Telegram открыл приложение без ?startapp (кнопка LAUNCH и т.п.)
+  const DEFAULT_CODE = "0J3TmdGB0ZbQv3zQlNOZ0YPQu9C10YLQutC10LvQtNGW";
   try { if (inTg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) readParam(tg.initDataUnsafe.start_param); } catch (e) {}
-  if (!name && location.hash.length > 1) readParam(location.hash.slice(1));
+  // В Telegram после # лежат служебные tgWebApp…=…; их за имя не считаем
+  const hashRaw = location.hash.slice(1);
+  if (!name && hashRaw && !/tgWebApp|=|&/.test(hashRaw)) readParam(hashRaw);
+  if (!name && DEFAULT_CODE) readParam(DEFAULT_CODE);
   try { if (!name && inTg && tg.initDataUnsafe && tg.initDataUnsafe.user) name = String(tg.initDataUnsafe.user.first_name || "").trim().slice(0, 40); } catch (e) {}
   if (name) $("greeting").textContent = "Уважаемая " + name + "!";
   if (from) $("from").textContent = from;
