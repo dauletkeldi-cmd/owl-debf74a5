@@ -48,17 +48,14 @@ main { position: relative; z-index: 3; min-height: 100%;
   padding-block: calc(28px + var(--tg-top)) 80px;
   display: flex; flex-direction: column; align-items: center; }
 
-.gold { background: linear-gradient(175deg, var(--gold-1) 10%, var(--gold-2) 45%, #f6dc93 60%, var(--gold-3) 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 6px rgba(0,0,0,.65)); }
+.gold { color: #eddcb0; text-shadow: 0 2px 14px rgba(0,0,0,.8), 0 0 34px rgba(255,200,120,.2); }
 
 /* ---------- Конверт ---------- */
 #stage-envelope { display: flex; flex-direction: column; align-items: center; gap: clamp(18px, 3.5vh, 30px); margin-top: 6vh; text-align: center; transition: opacity .8s ease, transform .8s ease; }
 #stage-envelope.gone { opacity: 0; transform: translateY(-24px); pointer-events: none; }
-.kicker { font-family: var(--font-display); font-weight: 600; letter-spacing: .42em; text-transform: uppercase; font-size: 13px; color: var(--gold-2); text-shadow: 0 1px 8px rgba(0,0,0,.8); padding-left: .42em; }
-.env-title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(40px, 10vw, 68px); letter-spacing: .04em; line-height: 1; }
-.rule { display: flex; align-items: center; gap: 12px; width: min(70vw, 280px); color: var(--gold-2); }
-.rule::before, .rule::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, currentColor, transparent); }
-.rule i { width: 6px; height: 6px; transform: rotate(45deg); border: 1px solid currentColor; }
+.kicker { font-family: var(--font-display); font-weight: 600; letter-spacing: .42em; text-transform: uppercase; font-size: 13px; color: #c9ae78; text-shadow: 0 1px 8px rgba(0,0,0,.8); padding-left: .42em; }
+.env-title { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(40px, 10vw, 68px); letter-spacing: .06em; line-height: 1; }
+.rule { width: 96px; height: 1px; background: rgba(237,220,176,.45); }
 
 .envelope { position: relative; width: min(88vw, 440px); aspect-ratio: 3 / 2; opacity: 0; }
 body.ready .envelope { animation: drop 2.6s cubic-bezier(.2,.7,.2,1) .4s both, float 6s 3s ease-in-out infinite; }
@@ -133,10 +130,9 @@ h1 { margin: 0; text-align: center; font-family: var(--font-display); font-weigh
 .btn { font: inherit; font-family: var(--font-display); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .btn:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 4px; }
 .btn-yes { font-size: 16px; padding: 16px 30px; border-radius: 3px; color: var(--gold-1);
-  background: linear-gradient(180deg, #9c2226, var(--crimson) 55%, #4f0b0e);
-  border: 1px solid #c89b4a; box-shadow: 0 0 0 3px rgba(125,20,24,.25), 0 10px 22px rgba(60,10,10,.45), inset 0 1px 0 rgba(255,220,160,.35);
-  transition: transform .2s ease, box-shadow .2s ease; }
-.btn-yes:hover { transform: translateY(-2px); box-shadow: 0 0 0 3px rgba(125,20,24,.3), 0 14px 28px rgba(60,10,10,.55), inset 0 1px 0 rgba(255,220,160,.35); }
+  background: var(--crimson); border: 1px solid rgba(214,180,120,.75); box-shadow: 0 8px 18px rgba(60,10,10,.35);
+  transition: transform .2s ease, background .2s ease; }
+.btn-yes:hover { transform: translateY(-1px); background: #8d181d; }
 .btn-no { font-size: 13px; padding: 10px 14px; background: none; border: 0; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(94,65,39,.45); }
 .btn-no.fleeing { position: absolute; transition: left .25s ease, top .25s ease; }
 
@@ -199,7 +195,7 @@ h1 { margin: 0; text-align: center; font-family: var(--font-display); font-weigh
   <section id="stage-envelope" aria-label="Конверт">
     <div class="kicker">Совиная почта</div>
     <h2 class="env-title gold">Вам письмо</h2>
-    <div class="rule" aria-hidden="true"><i></i></div>
+    <div class="rule" aria-hidden="true"></div>
     <div class="envelope" id="envelope">
       <div class="env-letter"></div>
       <img class="env-img" src="assets/envelope.webp" alt="Запечатанный конверт">
