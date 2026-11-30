@@ -129,21 +129,6 @@ h1 { margin: 0; text-align: center; font-family: var(--font-display); font-weigh
 .countdown span { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); font-family: var(--font-display); font-weight: 600; }
 
 .owl-note { text-align: center; font-style: italic; }
-.rsvp { position: relative; min-height: 64px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; }
-.rsvp.chasing { min-height: 160px; align-items: flex-start; }
-.btn { font: inherit; font-family: var(--font-display); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.btn:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 4px; }
-.btn-yes { font-size: 16px; padding: 16px 30px; border-radius: 3px; color: var(--gold-1);
-  background: var(--crimson); border: 1px solid rgba(214,180,120,.75); box-shadow: 0 8px 18px rgba(60,10,10,.35);
-  transition: transform .2s ease, background .2s ease; }
-.btn-yes:hover { transform: translateY(-1px); background: #8d181d; }
-.btn-no { font-size: 13px; padding: 10px 14px; background: none; border: 0; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(94,65,39,.45); }
-.btn-no.fleeing { position: absolute; transition: left .25s ease, top .25s ease; }
-
-.answer { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
-.answer h2 { margin: 0; font-family: var(--font-hand); font-weight: 400; font-size: clamp(36px, 9vw, 48px); color: var(--emerald); line-height: 1.15; }
-.reply-card { width: 100%; max-width: 420px; border-top: 1px solid rgba(70,40,15,.35); border-bottom: 1px solid rgba(70,40,15,.35); padding: 12px 8px; font-family: var(--font-hand); font-size: 28px; line-height: 1.25; color: var(--emerald); user-select: all; }
-.btn-copy { font-size: 13px; padding: 10px 18px; border-radius: 3px; border: 1px solid rgba(70,40,15,.45); background: rgba(255,248,225,.35); color: var(--ink); }
 
 .sign { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 10px; }
 .sign .who { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
@@ -152,18 +137,6 @@ h1 { margin: 0; text-align: center; font-family: var(--font-display); font-weigh
 .sign .who b { font-family: var(--font-hand); font-weight: 400; font-size: clamp(36px, 9.5vw, 48px); color: var(--emerald); display: inline-block; transform: rotate(-3deg); transform-origin: left; }
 .stamp { width: clamp(76px, 20vw, 100px); aspect-ratio: 1; flex: none; background: url("assets/seal-v2.webp") center / contain no-repeat; transform: rotate(-14deg); filter: drop-shadow(0 4px 5px rgba(40,10,0,.45)); }
 
-/* ---------- Сова ---------- */
-.owl { position: fixed; z-index: 20; width: clamp(160px, 38vw, 300px); left: 0; top: 0; pointer-events: none; opacity: 0; filter: drop-shadow(0 10px 20px rgba(0,0,0,.5)); }
-.owl.fly { animation: owlFly 4.2s cubic-bezier(.45,.05,.4,1) forwards; }
-@keyframes owlFly {
-  0% { opacity: 1; transform: translate(-45vw, 70vh) rotate(10deg) scale(.7) }
-  45% { transform: translate(30vw, 32vh) rotate(-4deg) scale(1) }
-  100% { opacity: 1; transform: translate(110vw, -30vh) rotate(-14deg) scale(.45) }
-}
-
-.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); z-index: 30;
-  background: rgba(7,11,28,.92); color: var(--gold-1); border: 1px solid rgba(212,162,76,.5); padding: 10px 18px; border-radius: 3px; font-size: 16px; opacity: 0; transition: opacity .3s, transform .3s; pointer-events: none; max-width: calc(100vw - 32px); text-align: center; }
-.toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 .sound { position: fixed; z-index: 25; top: calc(14px + var(--tg-top)); right: max(14px, env(safe-area-inset-right, 0px));
   width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(212,162,76,.55); background: rgba(7,11,28,.55); color: var(--gold-1); cursor: pointer; display: grid; place-items: center; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
@@ -242,19 +215,6 @@ h1 { margin: 0; text-align: center; font-family: var(--font-display); font-weigh
 
           <p class="owl-note ink" style="--d:4.3s">Ждём Вашу сову не позднее сегодняшнего вечера.</p>
 
-          <div class="rsvp ink" style="--d:4.6s" id="rsvp">
-            <button class="btn btn-yes" id="yes" type="button">Принимаю приглашение</button>
-            <button class="btn btn-no" id="no" type="button">Вынуждена отказаться</button>
-          </div>
-
-          <div class="answer" id="answer" hidden>
-            <h2>Сова уже расправила крылья!</h2>
-            <p id="answer-lead">Осталось передать ответ приглашающей стороне. Скопируйте и отправьте:</p>
-            <div class="reply-card" id="reply-text">Принимаю приглашение! 18 декабря, 18:30, «Конкордия». Объятия жду заранее.</div>
-            <button class="btn btn-yes" id="send-tg" type="button" hidden>Отправить ответ совой</button>
-            <button class="btn btn-copy" id="copy" type="button">Скопировать ответ</button>
-          </div>
-
           <div class="sign ink" style="--d:5s">
             <div class="who"><span>С нетерпением ждёт Вас</span><span class="role" id="role">Ваш парень,</span><b id="from">Приглашающая сторона</b></div>
             <div class="stamp" aria-hidden="true"></div>
@@ -265,14 +225,11 @@ h1 { margin: 0; text-align: center; font-family: var(--font-display); font-weigh
   </section>
 </main>
 
-<img class="owl" id="owl" src="assets/owl.webp" alt="" aria-hidden="true">
-<div class="toast" id="toast" role="status"></div>
 
 <script>
 (() => {
   // ====== Настройки ======
   const NAME = "";      // имя девушки, например "Аня". Пусто: возьмём из ссылки (#Аня) или из её Telegram
-  const REPLY_TO = "";  // твой username в Telegram без @. Тогда ответ уйдёт тебе одной кнопкой
   const SEAL_Y = "60%"; // где на конверте стоит печать (по вертикали)
   const VIDEO = { m: "assets/castle-m.mp4", d: "assets/castle-d.mp4" }; // живой фон; без файлов останется картинка
 
@@ -322,8 +279,6 @@ h1 { margin: 0; text-align: center; font-family: var(--font-display); font-weigh
   try { if (!name && inTg && tg.initDataUnsafe && tg.initDataUnsafe.user) name = String(tg.initDataUnsafe.user.first_name || "").trim().slice(0, 40); } catch (e) {}
   if (name) $("greeting").textContent = "Уважаемая " + name + "!";
   if (from) $("from").textContent = from; else $("role").hidden = true;
-  const replyWho = from || "приглашающей стороне";
-  $("answer-lead").textContent = "Осталось отправить ответ " + replyWho + ". Скопируйте и отправьте:";
 
   // ====== Загрузка картинок ======
   const bgImg = $("bg-img");
@@ -349,7 +304,7 @@ h1 { margin: 0; text-align: center; font-family: var(--font-display); font-weigh
   // audioSession "playback" просит iOS играть звук и в беззвучном режиме (iOS 17+).
   try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
   const SND = {};
-  ["ambient", "seal", "unfold", "owl", "yes"].forEach(k => {
+  ["ambient", "seal", "unfold"].forEach(k => {
     const a = new Audio("assets/" + (k === "ambient" ? "ambient" : "sfx-" + k) + ".mp3");
     a.preload = "auto"; a.playsInline = true; SND[k] = a;
   });
@@ -493,55 +448,6 @@ h1 { margin: 0; text-align: center; font-family: var(--font-display); font-weigh
   }
   function startCountdown() { tick(); cdTimer = setInterval(tick, 1000); }
 
-  // ====== Ответ ======
-  const rsvp = $("rsvp"), yes = $("yes"), no = $("no");
-  const noLabels = ["Вынуждена отказаться", "Точно?", "Сова обидится", "Подумайте ещё", "Ну пожалуйста", "Хорошо, иду!"];
-  let tries = 0;
-  function flee() {
-    if (tries >= noLabels.length - 1) return;
-    tries++; haptic.tick();
-    no.textContent = noLabels[tries];
-    if (tries === noLabels.length - 1) { no.classList.remove("fleeing"); no.style.left = no.style.top = ""; no.className = "btn btn-yes"; rsvp.classList.remove("chasing"); return; }
-    rsvp.classList.add("chasing"); no.classList.add("fleeing");
-    const bw = no.offsetWidth, bh = no.offsetHeight, minY = yes.offsetTop + yes.offsetHeight + 12;
-    no.style.left = Math.random() * Math.max(0, rsvp.clientWidth - bw) + "px";
-    no.style.top = minY + Math.random() * Math.max(0, rsvp.clientHeight - bh - minY) + "px";
-  }
-  no.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") flee(); });
-  no.addEventListener("click", () => { if (no.classList.contains("btn-yes")) accept(); else flee(); });
-  yes.addEventListener("click", accept);
-
-  function accept() {
-    play("yes"); unlockAudio("yes");
-    startAmbient();
-    setTimeout(() => play("owl"), 700);
-    haptic.success();
-    const r = yes.getBoundingClientRect();
-    burst(r.left + r.width / 2, r.top + r.height / 2, 130, 6.5);
-    for (let i = 0; i < 6; i++) setTimeout(() => burst(Math.random() * innerWidth, Math.random() * innerHeight * .6, 45, 4), 250 + i * 230);
-    rsvp.hidden = true; $("answer").hidden = false;
-    const owl = $("owl"); owl.classList.remove("fly"); void owl.offsetWidth; owl.classList.add("fly");
-    $("answer").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
-  }
-
-  // ====== Ответ прямо в Telegram ======
-  const replyTo = REPLY_TO.replace(/^@/, "").trim();
-  if (inTg && /^[A-Za-z0-9_]{4,32}$/.test(replyTo)) {
-    $("send-tg").hidden = false;
-    $("answer-lead").textContent = "Осталось отправить ответ " + replyWho + ":";
-    $("send-tg").addEventListener("click", () => {
-      haptic.impact("light");
-      tgCall(() => tg.openTelegramLink("https://t.me/" + replyTo + "?text=" + encodeURIComponent($("reply-text").textContent)));
-    });
-  }
-
-  // ====== Копирование ======
-  const toast = $("toast");
-  function say(t) { toast.textContent = t; toast.classList.add("show"); clearTimeout(say.t); say.t = setTimeout(() => toast.classList.remove("show"), 2400); }
-  $("copy").addEventListener("click", () => {
-    const fallback = () => { const sel = getSelection(), range = document.createRange(); range.selectNodeContents($("reply-text")); sel.removeAllRanges(); sel.addRange(range); say("Текст выделен, скопируйте его вручную"); };
-    try { navigator.clipboard.writeText($("reply-text").textContent).then(() => say("Скопировано. Отправьте приглашающей стороне"), fallback); } catch (e) { fallback(); }
-  });
 })();
 </script>
 
