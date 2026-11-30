@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script src="https://telegram.org/js/telegram-web-app.js"></script><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070b1c"><meta name="format-detection" content="telephone=no"><script src="https://telegram.org/js/telegram-web-app.js"></script><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
 <title>Приглашение в Конкордию</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,10 +20,12 @@
   --font-display: "Cormorant SC", "Cormorant Garamond", Georgia, serif;
   --font-body: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-hand: "Great Vibes", "Segoe Script", cursive;
-  --tg-top: calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px));
+  /* верхний отступ: вырез iPhone (Safari) или безопасная зона + кнопки Telegram в полноэкранном режиме */
+  --tg-top: calc(max(env(safe-area-inset-top, 0px), var(--tg-safe-area-inset-top, 0px)) + var(--tg-content-safe-area-inset-top, 0px));
+  --safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--tg-safe-area-inset-bottom, 0px));
   color-scheme: dark;
 }
-html { height: 100%; }
+html { height: 100%; overflow-x: hidden; -webkit-text-size-adjust: 100%; }
 body { min-height: 100%; background: var(--night); color: var(--gold-1); font-family: var(--font-body); font-size: 18px; overflow-x: clip; }
 
 /* ---------- Фон: замок ---------- */
@@ -31,7 +33,9 @@ body { min-height: 100%; background: var(--night); color: var(--gold-1); font-fa
 .bg img, .bg video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; opacity: 0; transform: scale(1.12);
   transition: opacity 2.2s ease, transform 14s cubic-bezier(.2,.6,.2,1), filter 1.6s ease; }
 .bg img.loaded, .bg video.loaded { opacity: 1; transform: scale(1.02); }
-body.reading .bg img, body.reading .bg video { filter: blur(6px) brightness(.55) saturate(.9); transform: scale(1.08); }
+/* при чтении видео гаснет (размытие видео на iPhone тормозит), остаётся затемнённая размытая картинка */
+body.reading .bg img { filter: blur(6px) brightness(.55) saturate(.9); transform: scale(1.08); }
+body.reading .bg video { opacity: 0; }
 .bg::after { content: ""; position: absolute; inset: 0;
   background: radial-gradient(120% 90% at 50% 45%, transparent 35%, rgba(4,6,16,.72) 100%), linear-gradient(to bottom, rgba(4,6,16,.45), transparent 30%, transparent 70%, rgba(4,6,16,.6)); }
 .mist { position: fixed; left: -50%; right: -50%; bottom: -6vh; height: 38vh; z-index: 1; pointer-events: none; opacity: .55;
@@ -45,7 +49,7 @@ body.reading .bg img, body.reading .bg video { filter: blur(6px) brightness(.55)
 main { position: relative; z-index: 3; min-height: 100%;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: calc(28px + var(--tg-top)) 80px;
+  padding-block: calc(28px + var(--tg-top)) calc(80px + var(--safe-bottom));
   display: flex; flex-direction: column; align-items: center; }
 
 .gold { color: #eddcb0; text-shadow: 0 2px 14px rgba(0,0,0,.8), 0 0 34px rgba(255,200,120,.2); }
@@ -160,7 +164,7 @@ h1 { margin: 0; text-align: center; font-family: var(--font-display); font-weigh
   background: rgba(7,11,28,.92); color: var(--gold-1); border: 1px solid rgba(212,162,76,.5); padding: 10px 18px; border-radius: 3px; font-size: 16px; opacity: 0; transition: opacity .3s, transform .3s; pointer-events: none; max-width: calc(100vw - 32px); text-align: center; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-.sound { position: fixed; z-index: 25; top: calc(14px + env(safe-area-inset-top, 0px) + var(--tg-top)); right: max(14px, env(safe-area-inset-right, 0px));
+.sound { position: fixed; z-index: 25; top: calc(14px + var(--tg-top)); right: max(14px, env(safe-area-inset-right, 0px));
   width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(212,162,76,.55); background: rgba(7,11,28,.55); color: var(--gold-1); cursor: pointer; display: grid; place-items: center; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 .sound svg { width: 20px; height: 20px; }
 .sound.off .wave { opacity: .15; }
@@ -181,7 +185,7 @@ h1 { margin: 0; text-align: center; font-family: var(--font-display); font-weigh
     <source media="(min-aspect-ratio: 1/1)" srcset="assets/castle-d.jpg">
     <img id="bg-img" src="assets/castle-m.jpg" alt="">
   </picture>
-  <video id="bg-vid" muted playsinline loop preload="auto" aria-hidden="true"></video>
+  <video id="bg-vid" autoplay muted playsinline webkit-playsinline loop preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
 </div>
 <div class="mist" aria-hidden="true"></div>
 <div class="mist m2" aria-hidden="true"></div>
@@ -319,6 +323,7 @@ h1 { margin: 0; text-align: center; font-family: var(--font-display); font-weigh
   if (bgImg.complete && bgImg.naturalWidth) showBg(); else bgImg.addEventListener("load", showBg);
   const vid = $("bg-vid");
   if (!reduce && VIDEO.m) {
+    vid.muted = true; vid.defaultMuted = true; vid.playsInline = true; // iOS запускает видео сам только без звука и встроенным
     vid.src = matchMedia("(min-aspect-ratio: 1/1)").matches ? VIDEO.d : VIDEO.m;
     vid.addEventListener("playing", () => vid.classList.add("loaded"), { once: true });
     vid.addEventListener("error", () => vid.remove(), { once: true });
@@ -332,18 +337,32 @@ h1 { margin: 0; text-align: center; font-family: var(--font-display); font-weigh
   setTimeout(go, 4000);
 
   // ====== Звук ======
+  // Громкость зашита в сами файлы: на iPhone громкость из кода не меняется.
+  // audioSession "playback" просит iOS играть звук и в беззвучном режиме (iOS 17+).
+  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
   const SND = {};
   ["ambient", "seal", "unfold", "owl", "yes"].forEach(k => {
     const a = new Audio("assets/" + (k === "ambient" ? "ambient" : "sfx-" + k) + ".mp3");
-    a.preload = "auto"; SND[k] = a;
+    a.preload = "auto"; a.playsInline = true; SND[k] = a;
   });
   SND.ambient.loop = true;
-  let muted = false;
+  let muted = false, unlocked = false;
   const soundBtn = $("sound");
+  // iOS разрешает звук только из касания. Один раз «прокручиваем» все звуки беззвучно,
+  // чтобы потом сова и салют играли по таймеру без блокировки.
+  function unlockAudio(except) {
+    if (unlocked) return; unlocked = true;
+    Object.keys(SND).forEach(k => {
+      if (k === except || k === "ambient") return;
+      const a = SND[k];
+      try { a.muted = true; const p = a.play(); const done = () => { a.pause(); a.currentTime = 0; a.muted = false; };
+        if (p) p.then(done, () => { a.muted = false; }); else done(); } catch (e) { a.muted = false; }
+    });
+  }
   function play(k, vol = 1) {
     if (muted) return;
     const a = SND[k]; if (!a) return;
-    try { a.currentTime = 0; a.volume = vol; const p = a.play(); if (p) p.catch(() => {}); } catch (e) {}
+    try { a.muted = false; a.currentTime = 0; a.volume = vol; const p = a.play(); if (p) p.catch(() => {}); } catch (e) {}
   }
   function fadeAmbient(to, ms = 2500) {
     const a = SND.ambient; const from = a.volume; const t0 = performance.now();
@@ -353,13 +372,13 @@ h1 { margin: 0; text-align: center; font-family: var(--font-display); font-weigh
   let ambientOn = false;
   function startAmbient() {
     if (muted || ambientOn) return; ambientOn = true;
-    try { SND.ambient.volume = 0; const p = SND.ambient.play(); if (p) p.catch(() => { ambientOn = false; }); fadeAmbient(.45, 3500); } catch (e) {}
+    try { SND.ambient.volume = 0; const p = SND.ambient.play(); if (p) p.catch(() => { ambientOn = false; }); fadeAmbient(1, 3500); } catch (e) {}
   }
   soundBtn.addEventListener("click", () => {
     muted = !muted;
     soundBtn.classList.toggle("off", muted);
     soundBtn.setAttribute("aria-label", muted ? "Включить звук" : "Выключить звук");
-    if (muted) { ambientOn = false; fadeAmbient(0, 600); } else startAmbient();
+    if (muted) { ambientOn = false; SND.ambient.pause(); } else { unlockAudio(); startAmbient(); }
   });
   document.addEventListener("visibilitychange", () => { if (document.hidden) SND.ambient.pause(); else if (ambientOn && !muted) SND.ambient.play().catch(() => {}); });
 
@@ -369,7 +388,7 @@ h1 { margin: 0; text-align: center; font-family: var(--font-display); font-weigh
   function size() {
     const dpr = Math.min(devicePixelRatio || 1, 2);
     W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.round(Math.min(160, W * H / 9000));
+    const n = Math.round(Math.min(W < 600 ? 90 : 160, W * H / 9000));
     flakes = Array.from({ length: n }, () => newFlake(true));
   }
   function newFlake(anyY) {
@@ -399,8 +418,10 @@ h1 { margin: 0; text-align: center; font-family: var(--font-display); font-weigh
       const p = sparks[i]; p.x += p.vx; p.y += p.vy; p.vy += .035; p.life -= .015;
       if (p.life <= 0) { sparks.splice(i, 1); continue; }
       cx.globalAlpha = p.life; cx.fillStyle = `hsl(${40 + p.life * 10} 85% ${58 + p.life * 30}%)`;
-      cx.shadowColor = "rgba(255,210,120,.9)"; cx.shadowBlur = 10;
-      cx.beginPath(); cx.arc(p.x, p.y, p.r * p.life + .3, 0, 6.28); cx.fill(); cx.shadowBlur = 0;
+      // свечение двумя кругами вместо shadowBlur: на iPhone shadowBlur сильно тормозит
+      const rr = p.r * p.life + .3;
+      cx.globalAlpha = p.life * .25; cx.beginPath(); cx.arc(p.x, p.y, rr * 3.2, 0, 6.28); cx.fill();
+      cx.globalAlpha = p.life; cx.beginPath(); cx.arc(p.x, p.y, rr, 0, 6.28); cx.fill();
     }
     cx.globalAlpha = 1;
     requestAnimationFrame(frame);
@@ -425,8 +446,9 @@ h1 { margin: 0; text-align: center; font-family: var(--font-display); font-weigh
   // ====== Открытие письма ======
   const seal = $("seal");
   seal.addEventListener("click", () => {
+    play("seal");
+    unlockAudio("seal");
     startAmbient();
-    play("seal", .9);
     haptic.impact("heavy");
     const r = seal.getBoundingClientRect();
     burst(r.left + r.width / 2, r.top + r.height / 2, 80, 5);
@@ -440,8 +462,9 @@ h1 { margin: 0; text-align: center; font-family: var(--font-display); font-weigh
         tear(); if (document.fonts) document.fonts.ready.then(tear);
         document.body.classList.add("reading");
         scrollTo({ top: 0 });
-        play("unfold", .8);
+        play("unfold");
         haptic.impact("medium");
+        setTimeout(() => { try { vid.pause(); } catch (e) {} }, 2000); // фон уже скрыт, бережём батарею
         startCountdown();
       }, 700);
     }, 1700);
@@ -481,8 +504,9 @@ h1 { margin: 0; text-align: center; font-family: var(--font-display); font-weigh
   yes.addEventListener("click", accept);
 
   function accept() {
+    play("yes"); unlockAudio("yes");
     startAmbient();
-    play("yes", .9); setTimeout(() => play("owl", .8), 700);
+    setTimeout(() => play("owl"), 700);
     haptic.success();
     const r = yes.getBoundingClientRect();
     burst(r.left + r.width / 2, r.top + r.height / 2, 130, 6.5);
